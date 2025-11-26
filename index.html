@@ -8,9 +8,13 @@
 </head>
 <body>
     <header>
-        <h1>Welcome to the Game QA Tool</h1>
+        <h1>🎮 Game QA Tool</h1>
         <nav>
             <ul>
+                <li><a href="#dashboard">Dashboard</a></li>
+                <li><a href="#bug-report">Report Bug</a></li>
+                <li><a href="#bug-list">Bug List</a></li>
+                <li><a href="#test-cases">Test Cases</a></li>
                 <li><a href="#features">Features</a></li>
                 <li><a href="#faq">FAQ</a></li>
                 <li><a href="#contact">Contact</a></li>
@@ -18,29 +22,288 @@
         </nav>
     </header>
     <main>
-        <section id="features">
-            <h2>Features</h2>
-            <p>This tool allows users to efficiently test and report bugs in games.</p>
+        <!-- Dashboard Section -->
+        <section id="dashboard">
+            <h2>📊 Dashboard</h2>
+            <p>Overview of your QA testing progress and bug tracking statistics.</p>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="stat-total-bugs">0</div>
+                    <div class="stat-label">Total Bugs</div>
+                </div>
+                <div class="stat-card critical">
+                    <div class="stat-number" id="stat-open-bugs">0</div>
+                    <div class="stat-label">Open Bugs</div>
+                </div>
+                <div class="stat-card success">
+                    <div class="stat-number" id="stat-resolved-bugs">0</div>
+                    <div class="stat-label">Resolved Bugs</div>
+                </div>
+                <div class="stat-card warning">
+                    <div class="stat-number" id="stat-critical-bugs">0</div>
+                    <div class="stat-label">Critical Bugs</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="stat-total-tests">0</div>
+                    <div class="stat-label">Total Tests</div>
+                </div>
+                <div class="stat-card success">
+                    <div class="stat-number" id="stat-passed-tests">0</div>
+                    <div class="stat-label">Passed Tests</div>
+                </div>
+                <div class="stat-card critical">
+                    <div class="stat-number" id="stat-failed-tests">0</div>
+                    <div class="stat-label">Failed Tests</div>
+                </div>
+            </div>
         </section>
-        <section id="faq">
-            <h2>FAQ</h2>
-            <p>Here are some commonly asked questions...</p>
-        </section>
-        <section id="contact">
-            <h2>Contact Us</h2>
-            <form>
-                <label for="name">Name:</label>
-                <input type="text" id="name" required>
-                <label for="email">Email:</label>
-                <input type="email" id="email" required>
-                <label for="message">Message:</label>
-                <textarea id="message" required></textarea>
-                <button type="submit">Send</button>
+
+        <!-- Bug Report Section -->
+        <section id="bug-report">
+            <h2>🐛 Report a Bug</h2>
+            <p>Found an issue? Submit a detailed bug report to help improve the game.</p>
+            <form id="bug-form" class="bug-form">
+                <div class="form-group">
+                    <label for="bug-title">Bug Title *</label>
+                    <input type="text" id="bug-title" name="bug-title" placeholder="Brief description of the issue" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="bug-severity">Severity *</label>
+                        <select id="bug-severity" name="bug-severity" required>
+                            <option value="">Select severity...</option>
+                            <option value="critical">Critical - Game Breaking</option>
+                            <option value="high">High - Major Issue</option>
+                            <option value="medium">Medium - Noticeable Problem</option>
+                            <option value="low">Low - Minor Issue</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="bug-category">Category *</label>
+                        <select id="bug-category" name="bug-category" required>
+                            <option value="">Select category...</option>
+                            <option value="Gameplay">Gameplay</option>
+                            <option value="Graphics">Graphics</option>
+                            <option value="Audio">Audio</option>
+                            <option value="UI/UX">UI/UX</option>
+                            <option value="Performance">Performance</option>
+                            <option value="Collision">Collision</option>
+                            <option value="AI">AI</option>
+                            <option value="Networking">Networking</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="bug-description">Description *</label>
+                    <textarea id="bug-description" name="bug-description" placeholder="Provide a detailed description of the bug..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="bug-steps">Steps to Reproduce</label>
+                    <textarea id="bug-steps" name="bug-steps" placeholder="1. Go to...\n2. Click on...\n3. Observe..."></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="bug-expected">Expected Result</label>
+                        <textarea id="bug-expected" name="bug-expected" placeholder="What should happen..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="bug-actual">Actual Result</label>
+                        <textarea id="bug-actual" name="bug-actual" placeholder="What actually happens..."></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-danger">🐛 Submit Bug Report</button>
             </form>
+        </section>
+
+        <!-- Bug List Section -->
+        <section id="bug-list">
+            <h2>📋 Bug List</h2>
+            <p>View and manage all reported bugs.</p>
+            
+            <div class="bug-filters">
+                <select id="filter-severity">
+                    <option value="all">All Severities</option>
+                    <option value="critical">Critical</option>
+                    <option value="high">High</option>
+                    <option value="medium">Medium</option>
+                    <option value="low">Low</option>
+                </select>
+                <select id="filter-status">
+                    <option value="all">All Statuses</option>
+                    <option value="open">Open</option>
+                    <option value="in-progress">In Progress</option>
+                    <option value="resolved">Resolved</option>
+                    <option value="closed">Closed</option>
+                </select>
+                <input type="text" id="filter-search" placeholder="Search bugs...">
+                <button id="export-bugs-btn" class="btn btn-secondary">📤 Export Bugs</button>
+            </div>
+
+            <div id="bugs-container" class="bug-list-container">
+                <!-- Bug items will be rendered here by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Test Cases Section -->
+        <section id="test-cases">
+            <h2>✅ Test Cases</h2>
+            <p>Create and manage test cases for systematic game testing.</p>
+            
+            <form id="test-case-form" class="bug-form" style="margin-bottom: 2rem;">
+                <div class="form-group">
+                    <label for="test-title">Test Case Title *</label>
+                    <input type="text" id="test-title" name="test-title" placeholder="Name of the test case" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="test-priority">Priority *</label>
+                        <select id="test-priority" name="test-priority" required>
+                            <option value="">Select priority...</option>
+                            <option value="critical">Critical</option>
+                            <option value="high">High</option>
+                            <option value="medium">Medium</option>
+                            <option value="low">Low</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="test-preconditions">Preconditions</label>
+                        <input type="text" id="test-preconditions" name="test-preconditions" placeholder="Required state before testing">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="test-description">Description *</label>
+                    <textarea id="test-description" name="test-description" placeholder="What this test case verifies..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="test-steps">Test Steps * (one per line)</label>
+                    <textarea id="test-steps" name="test-steps" placeholder="Step 1: Navigate to menu\nStep 2: Click start game\nStep 3: Verify loading screen appears" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="test-expected">Expected Result *</label>
+                    <textarea id="test-expected" name="test-expected" placeholder="What should happen when test passes..." required></textarea>
+                </div>
+
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                    <button type="submit" class="btn btn-success">✅ Create Test Case</button>
+                    <button type="button" id="export-tests-btn" class="btn btn-secondary">📤 Export Tests</button>
+                </div>
+            </form>
+
+            <h3 style="margin-bottom: 1rem;">Test Cases</h3>
+            <div id="test-cases-container">
+                <!-- Test cases will be rendered here by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features">
+            <h2>🚀 Features</h2>
+            <p>This tool allows users to efficiently test and report bugs in games.</p>
+            <ul>
+                <li>Submit detailed bug reports with severity and category</li>
+                <li>Track bug status through the development lifecycle</li>
+                <li>Create and manage test cases for systematic testing</li>
+                <li>Filter and search through bug reports</li>
+                <li>View real-time statistics on your dashboard</li>
+                <li>Export data for external reporting</li>
+                <li>Persistent storage - your data is saved locally</li>
+                <li>Responsive design - works on all devices</li>
+            </ul>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq">
+            <h2>❓ FAQ</h2>
+            <p>Here are some commonly asked questions...</p>
+            
+            <div class="faq-item">
+                <div class="faq-question">How do I report a bug?</div>
+                <div class="faq-answer">
+                    Navigate to the "Report Bug" section, fill in the required fields including a descriptive title, 
+                    severity level, category, and detailed description. Click "Submit Bug Report" to add it to the system.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">What do the severity levels mean?</div>
+                <div class="faq-answer">
+                    <strong>Critical:</strong> Game-breaking bugs that prevent gameplay<br>
+                    <strong>High:</strong> Major issues that significantly impact experience<br>
+                    <strong>Medium:</strong> Noticeable problems that should be fixed<br>
+                    <strong>Low:</strong> Minor issues or polish items
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">How do I create a test case?</div>
+                <div class="faq-answer">
+                    Go to the "Test Cases" section, fill in the test case details including title, priority, 
+                    steps to perform, and expected results. Each step should be on a new line for clarity.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Is my data saved?</div>
+                <div class="faq-answer">
+                    Yes! All your bugs and test cases are automatically saved to your browser's local storage. 
+                    Your data persists even if you close the browser. You can also export your data as JSON files.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Can I export my bug reports?</div>
+                <div class="faq-answer">
+                    Absolutely! Use the "Export Bugs" button in the Bug List section to download all your bug 
+                    reports as a JSON file. You can similarly export test cases from the Test Cases section.
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <h2>📬 Contact Us</h2>
+            <p>Have questions or feedback? We'd love to hear from you!</p>
+            <form>
+                <div>
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" placeholder="Your name" required>
+                </div>
+                <div>
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" placeholder="your@email.com" required>
+                </div>
+                <div>
+                    <label for="message">Message:</label>
+                    <textarea id="message" placeholder="Your message..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">📧 Send Message</button>
+            </form>
+        </section>
+
+        <!-- Data Management Section -->
+        <section id="data-management" style="border-left-color: #6c757d;">
+            <h2>⚙️ Data Management</h2>
+            <p>Manage your stored data.</p>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem;">
+                <button id="export-bugs-btn-2" class="btn btn-secondary">📤 Export All Bugs</button>
+                <button id="export-tests-btn-2" class="btn btn-secondary">📤 Export All Tests</button>
+                <button id="clear-data-btn" class="btn btn-danger">🗑️ Clear All Data</button>
+            </div>
         </section>
     </main>
     <footer>
         <p>&copy; 2025 Game QA Tool. All rights reserved.</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem; opacity: 0.7;">Built for game developers and QA testers</p>
     </footer>
     <script src="script.js"></script>
 </body>
