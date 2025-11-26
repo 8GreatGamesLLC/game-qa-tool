@@ -10,22 +10,20 @@
     <div class="container">
         <header>
             <h1>🎮 Game QA Tool</h1>
-            <nav>
-                <ul>
-                    <li><a href="#dashboard">Dashboard</a></li>
-                    <li><a href="#bug-report">Report Bug</a></li>
-                    <li><a href="#bug-list">Bug List</a></li>
-                    <li><a href="#test-cases">Test Cases</a></li>
-                    <li><a href="#features">Features</a></li>
-                    <li><a href="#faq">FAQ</a></li>
-                    <li><a href="#team-sharing">Team</a></li>
-                    <li><a href="#contact">Contact</a></li>
+            <nav class="tabs-nav">
+                <ul class="tabs-list">
+                    <li><button class="tab-btn active" data-tab="dashboard">📊 Dashboard</button></li>
+                    <li><button class="tab-btn" data-tab="bug-report">🐛 Report Bug</button></li>
+                    <li><button class="tab-btn" data-tab="bug-list">📋 Bug List</button></li>
+                    <li><button class="tab-btn" data-tab="test-cases">✅ Test Cases</button></li>
+                    <li><button class="tab-btn" data-tab="team-sharing">👥 Team</button></li>
+                    <li><button class="tab-btn" data-tab="settings">⚙️ Settings</button></li>
                 </ul>
             </nav>
         </header>
-        <main>
+        <main class="tab-content">
         <!-- Dashboard Section -->
-        <section id="dashboard">
+        <section id="dashboard" class="tab-panel active">
             <h2>📊 Dashboard</h2>
             <p>Overview of your QA testing progress and bug tracking statistics.</p>
             <div class="stats-grid">
@@ -61,7 +59,7 @@
         </section>
 
         <!-- Bug Report Section -->
-        <section id="bug-report">
+        <section id="bug-report" class="tab-panel">
             <h2>🐛 Report a Bug</h2>
             <p>Found an issue? Submit a detailed bug report to help improve the game.</p>
             <form id="bug-form" class="bug-form">
@@ -124,7 +122,7 @@
         </section>
 
         <!-- Bug List Section -->
-        <section id="bug-list">
+        <section id="bug-list" class="tab-panel">
             <h2>📋 Bug List</h2>
             <p>View and manage all reported bugs.</p>
             
@@ -153,7 +151,7 @@
         </section>
 
         <!-- Test Cases Section -->
-        <section id="test-cases">
+        <section id="test-cases" class="tab-panel">
             <h2>✅ Test Cases</h2>
             <p>Create and manage test cases for systematic game testing.</p>
             
@@ -207,114 +205,27 @@
             </div>
         </section>
 
-        <!-- Features Section -->
-        <section id="features">
-            <h2>🚀 Features</h2>
-            <p>This tool allows users to efficiently test and report bugs in games.</p>
-            <ul>
-                <li>Submit detailed bug reports with severity and category</li>
-                <li>Track bug status through the development lifecycle</li>
-                <li>Create and manage test cases for systematic testing</li>
-                <li>Filter and search through bug reports</li>
-                <li>View real-time statistics on your dashboard</li>
-                <li>Export data for external reporting</li>
-                <li>Persistent storage - your data is saved locally</li>
-                <li>Responsive design - works on all devices</li>
-            </ul>
-        </section>
-
-        <!-- FAQ Section -->
-        <section id="faq">
-            <h2>❓ FAQ</h2>
-            <p>Here are some commonly asked questions...</p>
-            
-            <div class="faq-item">
-                <div class="faq-question">How do I report a bug?</div>
-                <div class="faq-answer">
-                    Navigate to the "Report Bug" section, fill in the required fields including a descriptive title, 
-                    severity level, category, and detailed description. Click "Submit Bug Report" to add it to the system.
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <div class="faq-question">What do the severity levels mean?</div>
-                <div class="faq-answer">
-                    <strong>Critical:</strong> Game-breaking bugs that prevent gameplay<br>
-                    <strong>High:</strong> Major issues that significantly impact experience<br>
-                    <strong>Medium:</strong> Noticeable problems that should be fixed<br>
-                    <strong>Low:</strong> Minor issues or polish items
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <div class="faq-question">How do I create a test case?</div>
-                <div class="faq-answer">
-                    Go to the "Test Cases" section, fill in the test case details including title, priority, 
-                    steps to perform, and expected results. Each step should be on a new line for clarity.
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <div class="faq-question">Is my data saved?</div>
-                <div class="faq-answer">
-                    Yes! All your bugs and test cases are automatically saved to your browser's local storage. 
-                    Your data persists even if you close the browser. You can also export your data as JSON files.
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <div class="faq-question">Can I export my bug reports?</div>
-                <div class="faq-answer">
-                    Absolutely! Use the "Export Bugs" button in the Bug List section to download all your bug 
-                    reports as a JSON file. You can similarly export test cases from the Test Cases section.
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact Section -->
-        <section id="contact">
-            <h2>📬 Contact Us</h2>
-            <p>Have questions or feedback? We'd love to hear from you!</p>
-            <form>
-                <div>
-                    <label for="name">Name:</label>
-                    <input type="text" id="name" placeholder="Your name" required>
-                </div>
-                <div>
-                    <label for="email">Email:</label>
-                    <input type="email" id="email" placeholder="your@email.com" required>
-                </div>
-                <div>
-                    <label for="message">Message:</label>
-                    <textarea id="message" placeholder="Your message..." required></textarea>
-                </div>
-                <button type="submit" class="btn btn-primary">📧 Send Message</button>
-            </form>
-        </section>
-
         <!-- Team Sharing Section -->
-        <section id="team-sharing" style="border-left: 3px solid #7B68EE;">
+        <section id="team-sharing" class="tab-panel">
             <h2>👥 Team Sharing</h2>
             <p>Share your bugs and test cases with your team members.</p>
             
-            <div class="sharing-options" style="margin-top: 1rem;">
-                <h3 style="font-size: 0.9375rem; margin-bottom: 0.75rem;">Generate Share Link</h3>
-                <p style="font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 0.75rem;">
-                    Create a shareable link that includes all your bugs and test cases. Team members can open this link to import your data.
-                </p>
-                <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1rem;">
+            <div class="settings-card">
+                <h3>🔗 Generate Share Link</h3>
+                <p>Create a shareable link that includes all your bugs and test cases. Team members can open this link to import your data.</p>
+                <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1rem;">
                     <button id="generate-share-link" class="btn btn-primary">🔗 Generate Share Link</button>
                     <button id="copy-share-link" class="btn btn-secondary" disabled>📋 Copy Link</button>
                 </div>
-                <div id="share-link-container" style="display: none; margin-bottom: 1.5rem;">
+                <div id="share-link-container" style="display: none; margin-top: 1rem;">
                     <input type="text" id="share-link-input" readonly style="width: 100%; padding: 0.625rem; border: 1px solid var(--border-color); border-radius: var(--radius-md); font-size: 0.75rem; background: var(--bg-secondary);">
                 </div>
-                
-                <h3 style="font-size: 0.9375rem; margin-bottom: 0.75rem; margin-top: 1.5rem;">Import from Team Member</h3>
-                <p style="font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 0.75rem;">
-                    Import bugs and test cases from a JSON file shared by a team member.
-                </p>
-                <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center;">
+            </div>
+            
+            <div class="settings-card">
+                <h3>📥 Import from Team Member</h3>
+                <p>Import bugs and test cases from a JSON file shared by a team member.</p>
+                <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; margin-top: 1rem;">
                     <input type="file" id="import-file" accept=".json" style="font-size: 0.875rem;">
                     <button id="import-data-btn" class="btn btn-secondary">📥 Import Data</button>
                 </div>
@@ -327,21 +238,98 @@
             </div>
         </section>
 
-        <!-- Data Management Section -->
-        <section id="data-management" style="border-left-color: #6c757d;">
-            <h2>⚙️ Data Management</h2>
-            <p>Manage your stored data.</p>
-            <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem;">
-                <button id="export-bugs-btn-2" class="btn btn-secondary">📤 Export All Bugs</button>
-                <button id="export-tests-btn-2" class="btn btn-secondary">📤 Export All Tests</button>
-                <button id="export-all-btn" class="btn btn-primary">📦 Export All Data</button>
-                <button id="clear-data-btn" class="btn btn-danger">🗑️ Clear All Data</button>
+        <!-- Settings Section (combines Data Management, Features, FAQ, Contact) -->
+        <section id="settings" class="tab-panel">
+            <h2>⚙️ Settings & Info</h2>
+            <p>Manage your data and learn more about the tool.</p>
+            
+            <!-- Data Management -->
+            <div class="settings-card">
+                <h3>📦 Data Management</h3>
+                <p>Export or clear your stored data.</p>
+                <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1rem;">
+                    <button id="export-bugs-btn-2" class="btn btn-secondary">📤 Export Bugs</button>
+                    <button id="export-tests-btn-2" class="btn btn-secondary">📤 Export Tests</button>
+                    <button id="export-all-btn" class="btn btn-primary">📦 Export All</button>
+                    <button id="clear-data-btn" class="btn btn-danger">🗑️ Clear Data</button>
+                </div>
+            </div>
+
+            <!-- Features -->
+            <div class="settings-card">
+                <h3>🚀 Features</h3>
+                <p>What this tool offers:</p>
+                <ul class="features-list">
+                    <li>Submit detailed bug reports with severity and category</li>
+                    <li>Track bug status through the development lifecycle</li>
+                    <li>Create and manage test cases for systematic testing</li>
+                    <li>Filter and search through bug reports</li>
+                    <li>View real-time statistics on your dashboard</li>
+                    <li>Export data for external reporting</li>
+                    <li>Share data with team members</li>
+                    <li>Responsive design - works on all devices</li>
+                </ul>
+            </div>
+
+            <!-- FAQ -->
+            <div class="settings-card">
+                <h3>❓ FAQ</h3>
+                <div class="faq-item">
+                    <div class="faq-question">How do I report a bug?</div>
+                    <div class="faq-answer">
+                        Navigate to the "Report Bug" tab, fill in the required fields including a descriptive title, 
+                        severity level, category, and detailed description. Click "Submit Bug Report" to add it to the system.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">What do the severity levels mean?</div>
+                    <div class="faq-answer">
+                        <strong>Critical:</strong> Game-breaking bugs that prevent gameplay<br>
+                        <strong>High:</strong> Major issues that significantly impact experience<br>
+                        <strong>Medium:</strong> Noticeable problems that should be fixed<br>
+                        <strong>Low:</strong> Minor issues or polish items
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">How do I share data with my team?</div>
+                    <div class="faq-answer">
+                        Go to the "Team" tab to generate a shareable link or export data as a JSON file. 
+                        Team members can import this data using the same tab.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Is my data saved?</div>
+                    <div class="faq-answer">
+                        Yes! All your bugs and test cases are automatically saved to your browser's local storage. 
+                        Your data persists even if you close the browser.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact -->
+            <div class="settings-card">
+                <h3>📬 Contact Us</h3>
+                <p>Have questions or feedback?</p>
+                <form id="contact-form" style="max-width: 400px; margin-top: 1rem;">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" placeholder="Your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="your@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" placeholder="Your message..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">📧 Send Message</button>
+                </form>
             </div>
         </section>
     </main>
     <footer>
         <p>&copy; 2025 Game QA Tool. All rights reserved.</p>
-        <p style="margin-top: 0.5rem; font-size: 0.9rem; opacity: 0.7;">Built for game developers and QA testers</p>
     </footer>
     </div>
     <script src="script.js"></script>

@@ -47,7 +47,7 @@ function initializeApp() {
     checkForSharedData();
     
     loadFromStorage();
-    setupNavigation();
+    setupTabs();
     setupBugReportForm();
     setupTestCaseForm();
     setupContactForm();
@@ -147,19 +147,35 @@ function setupDataManagementButtons() {
 }
 
 /**
- * Setup smooth navigation scrolling
+ * Setup tabs navigation
  */
-function setupNavigation() {
-    document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function(e) {
-            e.preventDefault();
-            const targetId = this.getAttribute('href');
-            const targetElement = document.querySelector(targetId);
-            if (targetElement) {
-                targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+function setupTabs() {
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    
+    tabButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const targetTab = this.dataset.tab;
+            
+            // Remove active class from all buttons and panels
+            tabButtons.forEach(btn => btn.classList.remove('active'));
+            tabPanels.forEach(panel => panel.classList.remove('active'));
+            
+            // Add active class to clicked button and corresponding panel
+            this.classList.add('active');
+            const targetPanel = document.getElementById(targetTab);
+            if (targetPanel) {
+                targetPanel.classList.add('active');
             }
         });
     });
+}
+
+/**
+ * Setup smooth navigation scrolling (deprecated - kept for compatibility)
+ */
+function setupNavigation() {
+    // Now handled by setupTabs()
 }
 
 /**
@@ -232,7 +248,7 @@ function setupTestCaseForm() {
  * Setup contact form
  */
 function setupContactForm() {
-    const form = document.querySelector('#contact form');
+    const form = document.getElementById('contact-form');
     if (!form) return;
 
     form.addEventListener('submit', function(e) {
