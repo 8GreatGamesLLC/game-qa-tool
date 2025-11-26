@@ -43,6 +43,9 @@ function sanitizeForClass(value, validValues) {
  * Initialize the application
  */
 function initializeApp() {
+    // Check for shared data in URL first
+    checkForSharedData();
+    
     loadFromStorage();
     setupNavigation();
     setupBugReportForm();
@@ -50,6 +53,7 @@ function initializeApp() {
     setupContactForm();
     setupFAQ();
     setupEventDelegation();
+    setupTeamSharing();
     renderBugList();
     renderTestCases();
     updateDashboard();
@@ -131,12 +135,14 @@ function setupDataManagementButtons() {
     const exportBugsBtn2 = document.getElementById('export-bugs-btn-2');
     const exportTestsBtn = document.getElementById('export-tests-btn');
     const exportTestsBtn2 = document.getElementById('export-tests-btn-2');
+    const exportAllBtn = document.getElementById('export-all-btn');
     const clearDataBtn = document.getElementById('clear-data-btn');
     
     if (exportBugsBtn) exportBugsBtn.addEventListener('click', exportBugs);
     if (exportBugsBtn2) exportBugsBtn2.addEventListener('click', exportBugs);
     if (exportTestsBtn) exportTestsBtn.addEventListener('click', exportTestCases);
     if (exportTestsBtn2) exportTestsBtn2.addEventListener('click', exportTestCases);
+    if (exportAllBtn) exportAllBtn.addEventListener('click', exportAllData);
     if (clearDataBtn) clearDataBtn.addEventListener('click', clearAllData);
 }
 
@@ -779,4 +785,268 @@ function clearAllData() {
     updateDashboard();
     
     showToast('All data cleared successfully!', 'warning');
+}
+
+/**
+ * Setup team sharing functionality
+ */
+function setupTeamSharing() {
+    const generateLinkBtn = document.getElementById('generate-share-link');
+    const copyLinkBtn = document.getElementById('copy-share-link');
+    const importFileInput = document.getElementById('import-file');
+    const importDataBtn = document.getElementById('import-data-btn');
+    
+    if (generateLinkBtn) {
+        generateLinkBtn.addEventListener('click', generateShareLink);
+    }
+    
+    if (copyLinkBtn) {
+        copyLinkBtn.addEventListener('click', copyShareLink);
+    }
+    
+    if (importDataBtn) {
+        importDataBtn.addEventListener('click', importDataFromFile);
+    }
+}
+
+/**
+ * Generate a shareable link with encoded data
+ */
+function generateShareLink() {
+    const data = {
+        bugs: AppState.bugs,
+        testCases: AppState.testCases,
+        exportedAt: new Date().toISOString(),
+        version: '1.0'
+    };
+    
+    try {
+        // Compress data using base64 encoding
+        const jsonStr = JSON.stringify(data);
+        const encodedData = btoa(encodeURIComponent(jsonStr));
+        
+        // Create shareable URL
+        const baseUrl = window.location.href.split('?')[0].split('#')[0];
+        const shareUrl = `${baseUrl}?share=${encodedData}`;
+        
+        // Show the link
+        const linkContainer = document.getElementById('share-link-container');
+        const linkInput = document.getElementById('share-link-input');
+        const copyBtn = document.getElementById('copy-share-link');
+        
+        if (linkInput && linkContainer) {
+            linkInput.value = shareUrl;
+            linkContainer.style.display = 'block';
+            copyBtn.disabled = false;
+        }
+        
+        showToast('Share link generated! Copy and send to your team.', 'success');
+    } catch (e) {
+        console.error('Failed to generate share link:', e);
+        showToast('Failed to generate share link. Data may be too large.', 'error');
+    }
+}
+
+/**
+ * Copy share link to clipboard
+ */
+function copyShareLink() {
+    const linkInput = document.getElementById('share-link-input');
+    if (!linkInput || !linkInput.value) {
+        showToast('No link to copy. Generate a link first.', 'warning');
+        return;
+    }
+    
+    try {
+        navigator.clipboard.writeText(linkInput.value).then(() => {
+            showToast('Link copied to clipboard!', 'success');
+        }).catch(() => {
+            // Fallback for older browsers
+            linkInput.select();
+            document.execCommand('copy');
+            showToast('Link copied to clipboard!', 'success');
+        });
+    } catch (e) {
+        linkInput.select();
+        document.execCommand('copy');
+        showToast('Link copied to clipboard!', 'success');
+    }
+}
+
+/**
+ * Check URL for shared data on page load
+ */
+function checkForSharedData() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const sharedData = urlParams.get('share');
+    
+    if (sharedData) {
+        try {
+            const jsonStr = decodeURIComponent(atob(sharedData));
+            const data = JSON.parse(jsonStr);
+            
+            if (data && (data.bugs || data.testCases)) {
+                // Ask user if they want to import
+                const importChoice = confirm(
+                    `You've received shared QA data!\n\n` +
+                    `Bugs: ${data.bugs ? data.bugs.length : 0}\n` +
+                    `Test Cases: ${data.testCases ? data.testCases.length : 0}\n\n` +
+                    `Would you like to import this data?\n` +
+                    `Click OK to merge with your existing data, or Cancel to skip.`
+                );
+                
+                if (importChoice) {
+                    importSharedData(data, true);
+                    showToast('Shared data imported successfully!', 'success');
+                }
+                
+                // Clean up URL
+                window.history.replaceState({}, document.title, window.location.pathname);
+            }
+        } catch (e) {
+            console.error('Failed to parse shared data:', e);
+            showToast('Invalid share link. Could not import data.', 'error');
+            window.history.replaceState({}, document.title, window.location.pathname);
+        }
+    }
+}
+
+/**
+ * Import shared data into the application
+ */
+function importSharedData(data, merge = true) {
+    if (merge) {
+        // Merge bugs - avoid duplicates by checking IDs
+        if (data.bugs && Array.isArray(data.bugs)) {
+            const existingIds = new Set(AppState.bugs.map(b => b.id));
+            let maxId = AppState.nextBugId;
+            
+            data.bugs.forEach(bug => {
+                if (existingIds.has(bug.id)) {
+                    // Assign new ID to avoid conflict
+                    bug.id = maxId++;
+                }
+                existingIds.add(bug.id);
+                AppState.bugs.push(bug);
+            });
+            
+            AppState.nextBugId = maxId;
+        }
+        
+        // Merge test cases
+        if (data.testCases && Array.isArray(data.testCases)) {
+            const existingIds = new Set(AppState.testCases.map(t => t.id));
+            let maxId = AppState.nextTestId;
+            
+            data.testCases.forEach(testCase => {
+                if (existingIds.has(testCase.id)) {
+                    testCase.id = maxId++;
+                }
+                existingIds.add(testCase.id);
+                AppState.testCases.push(testCase);
+            });
+            
+            AppState.nextTestId = maxId;
+        }
+    } else {
+        // Replace all data
+        if (data.bugs) {
+            AppState.bugs = data.bugs;
+            AppState.nextBugId = Math.max(...data.bugs.map(b => b.id), 0) + 1;
+        }
+        if (data.testCases) {
+            AppState.testCases = data.testCases;
+            AppState.nextTestId = Math.max(...data.testCases.map(t => t.id), 0) + 1;
+        }
+    }
+    
+    saveToStorage();
+    renderBugList();
+    renderTestCases();
+    updateDashboard();
+}
+
+/**
+ * Import data from a JSON file
+ */
+function importDataFromFile() {
+    const fileInput = document.getElementById('import-file');
+    const mergeCheckbox = document.getElementById('merge-data-checkbox');
+    
+    if (!fileInput || !fileInput.files || fileInput.files.length === 0) {
+        showToast('Please select a JSON file to import.', 'warning');
+        return;
+    }
+    
+    const file = fileInput.files[0];
+    const merge = mergeCheckbox ? mergeCheckbox.checked : true;
+    
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        try {
+            const data = JSON.parse(e.target.result);
+            
+            // Handle different export formats
+            let importData = {};
+            
+            // Check if it's a full export (has bugs and/or testCases at root)
+            if (data.bugs || data.testCases) {
+                importData = data;
+            }
+            // Check if it's a bugs-only export (array of bugs)
+            else if (Array.isArray(data) && data.length > 0 && data[0].severity) {
+                importData = { bugs: data };
+            }
+            // Check if it's a test cases-only export
+            else if (Array.isArray(data) && data.length > 0 && data[0].steps) {
+                importData = { testCases: data };
+            }
+            else {
+                showToast('Invalid file format. Please use a valid export file.', 'error');
+                return;
+            }
+            
+            importSharedData(importData, merge);
+            
+            const bugCount = importData.bugs ? importData.bugs.length : 0;
+            const testCount = importData.testCases ? importData.testCases.length : 0;
+            showToast(`Imported ${bugCount} bugs and ${testCount} test cases!`, 'success');
+            
+            // Clear file input
+            fileInput.value = '';
+        } catch (e) {
+            console.error('Failed to parse import file:', e);
+            showToast('Failed to import file. Please check the file format.', 'error');
+        }
+    };
+    
+    reader.onerror = function() {
+        showToast('Failed to read the file.', 'error');
+    };
+    
+    reader.readAsText(file);
+}
+
+/**
+ * Export all data (bugs + test cases) to JSON
+ */
+function exportAllData() {
+    const data = {
+        bugs: AppState.bugs,
+        testCases: AppState.testCases,
+        exportedAt: new Date().toISOString(),
+        version: '1.0'
+    };
+    
+    const dataStr = JSON.stringify(data, null, 2);
+    const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+    
+    const exportName = `qa_data_export_${new Date().toISOString().slice(0, 10)}.json`;
+    
+    const linkElement = document.createElement('a');
+    linkElement.setAttribute('href', dataUri);
+    linkElement.setAttribute('download', exportName);
+    linkElement.click();
+    
+    showToast('All data exported successfully! Share this file with your team.', 'success');
 }
